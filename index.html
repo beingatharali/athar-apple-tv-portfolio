@@ -34,7 +34,7 @@ h2 .chev{color:#888;font-weight:400}
 .tabbar{top:auto;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:15;display:flex;gap:6px;border-radius:999px;padding:10px 14px}
 .tabbar a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
 .tabbar a.on{background:rgba(255,255,255,.22)}
-body{padding-bottom:96px}
+
 .hero{will-change:background-position}.row{-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .poster{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}.poster:hover{transform:scale(1.05) translateY(-6px)}
 section{animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) both}@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
@@ -80,6 +80,6 @@ let down=false,sx=0,sl=0;row.addEventListener('pointerdown',e=>{down=true;sx=e.c
 addEventListener('pointermove',e=>{if(down)row.scrollLeft=sl-(e.clientX-sx)});addEventListener('pointerup',()=>down=false);
 function openModal(i){const p=projects[i];document.querySelector('#m-tag').textContent=p[1];document.querySelector('#m-title').textContent=p[0];document.querySelector('#m-body').textContent=p[2]+' Details portfolio aur resume mein hain — Resume button upar hai.';document.querySelector('#modal').classList.add('open')}
 function closeModal(){document.querySelector('#modal').classList.remove('open')}
-</script><nav class="tabbar glass"><a class="on" href="#">⌂ Home</a><a href="#work">▶ Work</a><a href="#story">▦ Story</a><a href="#skills">✦ Skills</a><a href="https://www.linkedin.com/in/beingatharali">⌕ Connect</a></nav></body></html>
+</script></body></html>
 
 <!-- rebuild -->
