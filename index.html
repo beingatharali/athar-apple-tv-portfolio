@@ -32,7 +32,7 @@ footer{padding:40px clamp(20px,5vw,72px) 70px;color:#aaa}footer a{color:#fff}
 <header class="hero"><h1>ATHAR ALI</h1><p>Software Engineer • Automotive HMI Validation • Bengaluru</p>
 <div class="btns"><button class="btn play" onclick="document.querySelector('#work').scrollIntoView({behavior:'smooth'})">▶&nbsp; Play Intro</button>
 <button class="btn work glass" onclick="document.querySelector('#work').scrollIntoView({behavior:'smooth'})">+&nbsp; My Work</button></div></header>
-<section id="work" class="reveal"><h2>Featured Work</h2><div class="navbtns"><button class="glass" onclick="slideRow(-1)">‹</button><button class="glass" onclick="slideRow(1)">›</button></div><div class="row" id="projects"></div><p class="hint">Scroll, drag ya arrow se slide karo — card tap karne par details khulengi</p></section>
+<section id="work" class="reveal"><h2>Featured Work</h2><div class="row" id="projects"></div><p class="hint">Mouse left/right edge par le jao, scroll ya drag karo — card tap karne par details khulengi</p></section>
 <section id="story" class="reveal"><h2>The Story</h2><div class="story glass"><h3>Mechanical engineer se cockpit validator tak</h3><p>2016 mein B.E. Mechanical (VTU) ke baad AThar automotive embedded duniya mein aaye. Embitel mein trainee (2022–2023) se shuruaat, phir APAGCoSyst (2023–2025) mein ambient light, door handle, RGBW light aur battery projects par Embedded C unit testing aur static analysis — Tessy, Polyspace, Jira.</p><p>Dec 2024 se Audi HMI cluster &amp; IVI validation: HUD, telltales, warnings, gauges aur ADAS features, CANoe/CAPL simulation, ODIS diagnostics, EsoTrace/Simui trace analysis aur KPM defect life cycle — ASPICE-aligned process mein. Sep 2025 se Embitel mein Software Engineer for AUDI_HMI.</p><p>Saath mein Python seekh rahe hain public mein — module-wise practice, Hinglish interview notes, aur automation. Focus: AI tools se testing productivity badhana.</p></div></section>
 <div id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet glass"><button class="close" onclick="closeModal()">✕</button><div class="tag" id="m-tag"></div><h3 id="m-title"></h3><p id="m-body"></p></div></div>
 <section id="skills" class="reveal"><h2>Skills</h2><div class="skills" id="skillchips"></div></section>
@@ -50,7 +50,12 @@ document.querySelector('#skillchips').innerHTML=skills.map(s=>`<span class="chip
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const row=document.querySelector('#projects');
-function slideRow(d){row.scrollBy({left:d*360,behavior:'smooth'})}
+let edgeTimer=null;
+row.addEventListener('mousemove',e=>{const r=row.getBoundingClientRect(),x=e.clientX-r.left;
+ clearInterval(edgeTimer);
+ if(x<90)edgeTimer=setInterval(()=>row.scrollLeft-=14,16);
+ else if(x>r.width-90)edgeTimer=setInterval(()=>row.scrollLeft+=14,16);});
+row.addEventListener('mouseleave',()=>clearInterval(edgeTimer));
 row.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();row.scrollLeft+=e.deltaY}},{passive:false});
 let down=false,sx=0,sl=0;row.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=row.scrollLeft});
 addEventListener('pointermove',e=>{if(down)row.scrollLeft=sl-(e.clientX-sx)});addEventListener('pointerup',()=>down=false);
