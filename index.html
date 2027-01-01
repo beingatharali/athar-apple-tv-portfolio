@@ -27,15 +27,23 @@ footer{padding:40px clamp(20px,5vw,72px) 70px;color:#aaa}footer a{color:#fff}
 .sheet h3{font-size:32px;margin:8px 0 12px}.sheet p{line-height:1.7;color:#222}
 .close{float:right;border:0;background:rgba(0,0,0,.08);width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer}
 .row{cursor:grab}.row:active{cursor:grabbing}
+.poster{min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.poster .num{font-size:64px;font-weight:800;opacity:.95;text-shadow:0 4px 20px rgba(0,0,0,.5);margin-bottom:auto}
+.poster h3{font-size:30px;text-transform:uppercase;letter-spacing:.04em}.poster p{color:#e8e8ee}
+h2 .chev{color:#888;font-weight:400}
+.tabbar{top:auto;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:15;display:flex;gap:6px;border-radius:999px;padding:10px 14px}
+.tabbar a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+.tabbar a.on{background:rgba(255,255,255,.22)}
+body{padding-bottom:96px}
 </style></head><body>
 <nav class="glass"><b>AThar Ali</b><div><a href="#work">Work</a><a href="#skills">Skills</a><a href="https://beingatharali.github.io/portfolio_series/assets/Athar_Ali_Resume.pdf">Resume</a></div></nav>
 <header class="hero"><h1>ATHAR ALI</h1><p>Software Engineer • Automotive HMI Validation • Bengaluru</p>
 <div class="btns"><button class="btn play" onclick="document.querySelector('#work').scrollIntoView({behavior:'smooth'})">▶&nbsp; Play Intro</button>
 <button class="btn work glass" onclick="document.querySelector('#work').scrollIntoView({behavior:'smooth'})">+&nbsp; My Work</button></div></header>
-<section id="work" class="reveal"><h2>Featured Work</h2><div class="row" id="projects"></div><p class="hint">Mouse left/right edge par le jao, scroll ya drag karo — card tap karne par details khulengi</p></section>
-<section id="story" class="reveal"><h2>The Story</h2><div class="story glass"><h3>Mechanical engineer se cockpit validator tak</h3><p>2016 mein B.E. Mechanical (VTU) ke baad AThar automotive embedded duniya mein aaye. Embitel mein trainee (2022–2023) se shuruaat, phir APAGCoSyst (2023–2025) mein ambient light, door handle, RGBW light aur battery projects par Embedded C unit testing aur static analysis — Tessy, Polyspace, Jira.</p><p>Dec 2024 se Audi HMI cluster &amp; IVI validation: HUD, telltales, warnings, gauges aur ADAS features, CANoe/CAPL simulation, ODIS diagnostics, EsoTrace/Simui trace analysis aur KPM defect life cycle — ASPICE-aligned process mein. Sep 2025 se Embitel mein Software Engineer for AUDI_HMI.</p><p>Saath mein Python seekh rahe hain public mein — module-wise practice, Hinglish interview notes, aur automation. Focus: AI tools se testing productivity badhana.</p></div></section>
+<section id="work" class="reveal"><h2>Top Projects <span class="chev">›</span></h2><div class="row" id="projects"></div><p class="hint">Mouse left/right edge par le jao, scroll ya drag karo — card tap karne par details khulengi</p></section>
+<section id="story" class="reveal"><h2>The Story <span class="chev">›</span></h2><div class="story glass"><h3>Mechanical engineer se cockpit validator tak</h3><p>2016 mein B.E. Mechanical (VTU) ke baad AThar automotive embedded duniya mein aaye. Embitel mein trainee (2022–2023) se shuruaat, phir APAGCoSyst (2023–2025) mein ambient light, door handle, RGBW light aur battery projects par Embedded C unit testing aur static analysis — Tessy, Polyspace, Jira.</p><p>Dec 2024 se Audi HMI cluster &amp; IVI validation: HUD, telltales, warnings, gauges aur ADAS features, CANoe/CAPL simulation, ODIS diagnostics, EsoTrace/Simui trace analysis aur KPM defect life cycle — ASPICE-aligned process mein. Sep 2025 se Embitel mein Software Engineer for AUDI_HMI.</p><p>Saath mein Python seekh rahe hain public mein — module-wise practice, Hinglish interview notes, aur automation. Focus: AI tools se testing productivity badhana.</p></div></section>
 <div id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet glass"><button class="close" onclick="closeModal()">✕</button><div class="tag" id="m-tag"></div><h3 id="m-title"></h3><p id="m-body"></p></div></div>
-<section id="skills" class="reveal"><h2>Skills</h2><div class="skills" id="skillchips"></div></section>
+<section id="skills" class="reveal"><h2>Top Skills <span class="chev">›</span></h2><div class="skills" id="skillchips"></div></section>
 <footer>AThar Ali • <a href="https://www.linkedin.com/in/beingatharali">LinkedIn</a> • <a href="https://github.com/beingatharali">GitHub</a></footer>
 <script src="photo.js"></script><script>
 const projects=[["Audi HMI","Cluster & IVI Validation","HUD, telltales, warnings, gauges and ADAS features with CANoe/CAPL, ODIS and KPM."],
@@ -44,7 +52,7 @@ const projects=[["Audi HMI","Cluster & IVI Validation","HUD, telltales, warnings
 ["LCPI","RGBW Light • Ford","Lighting project validation — Tessy, Polyspace, Confluence, SVN."],
 ["BLV","Battery Management • BMW","BMS project testing and static analysis."],
 ["Python","Learning in Public","Module-wise practice, Hinglish interview notes and automation on GitHub."]];
-document.querySelector('#projects').innerHTML=projects.map((p,i)=>`<article class="card" tabindex="0" onclick="openModal(${i})" onkeydown="if(event.key==='Enter')openModal(${i})"><div class="tag">${p[1]}</div><h3>${p[0]}</h3><p>${p[2]}</p></article>`).join('');
+document.querySelector('#projects').innerHTML=projects.map((p,i)=>`<article class="card poster" style="background:${['linear-gradient(160deg,#1e3a5f,#0b1220)','linear-gradient(160deg,#5c1229,#16060d)','linear-gradient(160deg,#134e4a,#04201d)','linear-gradient(160deg,#4a2c14,#1a0f05)','linear-gradient(160deg,#312e81,#0f0d2e)','linear-gradient(160deg,#14532d,#04150a)'][i]}" tabindex="0" onclick="openModal(${i})" onkeydown="if(event.key==='Enter')openModal(${i})"><div class="num">${i+1}</div><div class="tag">${p[1]}</div><h3>${p[0]}</h3><p>${p[2]}</p></article>`).join('');
 const skills=["CANoe","CAPL","CANEasy","ODIS","EsoTrace","Simui","KPM","ASPICE","Tessy","Polyspace","Jira","Embedded C","Python","CAN / LIN / UDS","AUTOSAR","V-Model / Agile"];
 document.querySelector('#skillchips').innerHTML=skills.map(s=>`<span class="chip glass">${s}</span>`).join('');
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});
@@ -61,6 +69,6 @@ let down=false,sx=0,sl=0;row.addEventListener('pointerdown',e=>{down=true;sx=e.c
 addEventListener('pointermove',e=>{if(down)row.scrollLeft=sl-(e.clientX-sx)});addEventListener('pointerup',()=>down=false);
 function openModal(i){const p=projects[i];document.querySelector('#m-tag').textContent=p[1];document.querySelector('#m-title').textContent=p[0];document.querySelector('#m-body').textContent=p[2]+' Details portfolio aur resume mein hain — Resume button upar hai.';document.querySelector('#modal').classList.add('open')}
 function closeModal(){document.querySelector('#modal').classList.remove('open')}
-</script></body></html>
+</script><nav class="tabbar glass"><a class="on" href="#">⌂ Home</a><a href="#work">▶ Work</a><a href="#story">▦ Story</a><a href="#skills">✦ Skills</a><a href="https://www.linkedin.com/in/beingatharali">⌕ Connect</a></nav></body></html>
 
 <!-- rebuild -->
